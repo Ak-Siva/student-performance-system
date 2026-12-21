@@ -25,7 +25,8 @@ export default function DashboardPage() {
     labels: Object.keys(dist),
     datasets: [{
       data: Object.values(dist),
-      backgroundColor: ['#34a853','#1a73e8','#f9ab00','#ff7043','#ea4335'],
+      backgroundColor: ['#4ade80','#38bdf8','#fbbf24','#fb923c','#fb7185'],
+      hoverOffset: 7,
       borderWidth: 0,
     }]
   };
@@ -36,7 +37,7 @@ export default function DashboardPage() {
     datasets: [{
       label: 'Average Marks',
       data: deptLabels.map(d => stats.department_stats[d]),
-      backgroundColor: '#1a73e8',
+      backgroundColor: 'rgba(56,189,248,.78)',
       borderRadius: 6,
     }]
   };
@@ -63,14 +64,14 @@ export default function DashboardPage() {
         <div className="card">
           <h3 style={{ fontSize:15, marginBottom:20 }}>Performance Distribution</h3>
           <div style={{ maxWidth:280, margin:'0 auto' }}>
-            <Doughnut data={doughnutData} options={{ plugins: { legend: { position:'bottom' } }, cutout:'65%' }} />
+            <Doughnut data={doughnutData} options={{ plugins: { legend: { position:'bottom', labels: { color:'#a6b5c9', padding:18, usePointStyle:true } } }, cutout:'68%' }} />
           </div>
         </div>
         <div className="card">
           <h3 style={{ fontSize:15, marginBottom:20 }}>Department-wise Average Marks</h3>
           <Bar data={barData} options={{
             plugins: { legend: { display:false } },
-            scales: { y: { beginAtZero:true, max:100 } },
+            scales: { x: { ticks: { color:'#8fa2bb' }, grid: { display:false } }, y: { beginAtZero:true, max:100, ticks: { color:'#8fa2bb' }, grid: { color:'rgba(148,163,184,.12)' } } },
             responsive: true,
           }} />
         </div>
