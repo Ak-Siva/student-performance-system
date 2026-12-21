@@ -2,6 +2,7 @@
 # app.py — Flask application entry point
 # AI-Powered Student Performance Enhancement System
 # =============================================================
+from flask import os
 from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
@@ -41,6 +42,9 @@ def create_app(config_class=Config):
 
     with app.app_context():
         db.create_all()
+        if os.getenv("SEED_DEMO_DATA", "false").lower() == "true":
+            from seed_db import seed_demo_data
+            seed_demo_data()
 
     return app
 
