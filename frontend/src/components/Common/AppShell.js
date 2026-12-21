@@ -79,7 +79,6 @@ export default function AppShell() {
           <div style={{ display:'flex', alignItems:'center', gap:12 }}>
             <button
               className="btn btn-ghost btn-icon"
-              style={{ display:'none' }}
               id="hamburger"
               onClick={() => setSidebarOpen(true)}
             >
