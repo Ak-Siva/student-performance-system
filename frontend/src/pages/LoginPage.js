@@ -64,7 +64,7 @@ export default function LoginPage() {
               <label className="form-label">Username / Roll Number</label>
               <input
                 className="form-control"
-                placeholder="admin or CS21001"
+                placeholder="Enter your username or roll number"
                 value={form.username}
                 onChange={e => setForm(f => ({ ...f, username: e.target.value }))}
                 required
