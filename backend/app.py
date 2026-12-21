@@ -2,7 +2,7 @@
 # app.py — Flask application entry point
 # AI-Powered Student Performance Enhancement System
 # =============================================================
-from flask import os
+import os
 from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
