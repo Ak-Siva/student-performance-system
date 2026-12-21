@@ -6,11 +6,8 @@ Run ONCE after database setup:  python seed_db.py
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 
-from app import create_app
 from extensions import db
 from models.models import User, Student, Mark, Attendance
-
-app = create_app()
 
 STUDENTS = [
     ("CS21001","Arjun Sharma","Computer Science",3,"arjun.sharma@college.edu","9876543210"),
@@ -125,7 +122,7 @@ ATTENDANCE = [
     ("CS22002","Physics",88,40,35),
 ]
 
-with app.app_context():
+def seed_demo_data():
     # Create missing tables only. Never drop existing tables or user data.
     db.create_all()
 
@@ -167,3 +164,10 @@ with app.app_context():
     print("Demo admin:   admin / Admin@123")
     print("Demo student: CS21001 / Student@123")
     print("Use these public demo credentials only for this sample project.")
+
+
+if __name__ == "__main__":
+    from app import create_app
+    demo_app = create_app()
+    with demo_app.app_context():
+        seed_demo_data()
