@@ -126,7 +126,7 @@ ATTENDANCE = [
 ]
 
 with app.app_context():
-    db.drop_all()
+    # Create missing tables only. Never drop existing tables or user data.
     db.create_all()
 
     # Admin user
@@ -151,17 +151,19 @@ with app.app_context():
 
     # Marks
     for roll, subject, mark, exam_type in MARKS:
-        m = Mark(roll_no=roll, subject=subject, mark=mark, exam_type=exam_type)
-        db.session.add(m)
+        exists = Mark.query.filter_by(roll_no=roll, subject=subject, exam_type=exam_type).first()
+        if not exists:
+            db.session.add(Mark(roll_no=roll, subject=subject, mark=mark, exam_type=exam_type))
 
-    # Attendance
+    # Attendance: insert each demo subject only once.
     for roll, subject, pct, total, attended in ATTENDANCE:
-        a = Attendance(roll_no=roll, subject=subject,
-                       attendance_percentage=pct,
-                       total_classes=total, attended_classes=attended)
-        db.session.add(a)
+        exists = Attendance.query.filter_by(roll_no=roll, subject=subject).first()
+        if not exists:
+            db.session.add(Attendance(roll_no=roll, subject=subject,
+                attendance_percentage=pct, total_classes=total, attended_classes=attended))
 
     db.session.commit()
-    print("✅ Database seeded successfully!")
-    print("   Admin login:   admin / Admin@123")
-    print("   Student login: CS21001 / Student@123  (any roll number)")
+    print("Demo data is ready (existing records were preserved).")
+    print("Demo admin:   admin / Admin@123")
+    print("Demo student: CS21001 / Student@123")
+    print("Use these public demo credentials only for this sample project.")
